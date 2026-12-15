@@ -6,9 +6,7 @@
 <br/>
 
 <div align="center">
-  <a href="TU_LINKEDIN"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:TU_CORREO"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-  <a href="TU_PORTAFOLIO"><img src="https://img.shields.io/badge/Portafolio-00FF99?style=for-the-badge&logo=firefoxbrowser&logoColor=black" alt="Portafolio" /></a>
+  <a href="mailto:morenomoedwin09@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
 </div>
 
 <br/>
@@ -27,7 +25,7 @@
 
 ## 🚀 Sobre mí
 - 🎓 Aprendiz SENA en desarrollo de software.
-- 🔭 Actualmente enfocado en el desarrollo full-stack: APIs con FastAPI y Express/TypeScript, interfaces con React y Flutter, y sistemas de gestión (hoteles, granjas) con PostgreSQL, pruebas y CI/CD.
+- 🔭 Actualmente enfocado en el desarrollo full-stack: APIs con FastAPI y Express/TypeScript, interfaces con React y Flutter, y sistemas de gestión (POS, hoteles, fincas y granjas) con PostgreSQL, pruebas y CI/CD.
 - 🌱 Perfeccionando habilidades en gestión de **Bases de Datos Relacionales (PostgreSQL, SQLite)**.
 - 📚 Aprendiendo ahora: **FastAPI, Flutter, testing y CI/CD con GitHub Actions**.
 - 💡 Me apasiona construir aplicaciones intuitivas, desde sistemas POS e inventarios hasta plataformas interactivas.
@@ -50,10 +48,11 @@
 
 | Proyecto | Descripción | Stack |
 |---|---|---|
-| [🏨 Hotel_Fast](https://github.com/esneidermoo19/Hotel_Fast) | PMS hotelero con CI/CD: migraciones, pruebas automáticas y pipeline en GitHub Actions | FastAPI, PostgreSQL, SQLAlchemy, Alembic, Pytest |
-| [🛎️ hotel_pms-main](https://github.com/esneidermoo19/hotel_pms-main) | Sistema web de gestión hotelera con módulos de reservas, recepción, POS y facturación | Flask, SQLAlchemy, Tailwind CSS, Docker |
-| [🎮 Juego-millonario](https://github.com/esneidermoo19/Juego-millonario) | Juego de trivia full-stack inspirado en «¿Quién quiere ser millonario?», con arquitectura en capas y API REST | Python (Flask), HTML, CSS, JS |
-| 🐔 Granja Mavic *(repositorio privado)* | PWA de gestión avícola: galpones, lotes, huevos, alimento, sanidad y ventas, con modo offline | Express, TypeScript, Prisma, React, Vite, Tailwind |
+| 🛒 Tienda-Ventas *(repositorio privado)* | Punto de venta (POS) monorepo: API REST con migraciones, pruebas unitarias e integración, CI/CD que publica la imagen en GHCR y cliente móvil | FastAPI, PostgreSQL, SQLAlchemy 2, Alembic, Pytest, Flutter, GitHub Actions |
+| [🏨 Hotel_Fast](https://github.com/esneidermoo19/Hotel_Fast) | PMS hotelero con CI/CD: migraciones, pruebas automáticas y pipeline en GitHub Actions | FastAPI, PostgreSQL, SQLAlchemy, Alembic, Pytest, Flutter |
+| 🌾 FincaTerra-core *(repositorio privado)* | Backend modular para gestión agropecuaria (avícola, ganado, bijao y finanzas globales), diseñado Spec-First con OpenAPI 3.1 y BDD Gherkin | FastAPI, PostgreSQL, SQLAlchemy 2, Alembic, React, TypeScript |
+| [🔄 App-Zuapi](https://github.com/esneidermoo19/App-Zuapi) | Conversor de archivos con trabajos asíncronos: audio, PDF↔DOCX y recorte de fondo de imágenes | FastAPI, React, Vite, TypeScript, ffmpeg |
+| [⛓️ Contratos-Inteligentes](https://github.com/esneidermoo19/Contratos-Inteligentes) | Cinco contratos Solidity (cadena de frío, certificación de miel, votación con Merkle, escrow) probados con Hardhat; publicados solo en Sepolia | Solidity, Hardhat, JavaScript |
 
 <!-- Tip: agrega una captura o GIF debajo de cada proyecto:
 <img src="RUTA_IMAGEN" width="600" alt="Captura del proyecto" /> -->
@@ -63,7 +62,7 @@
 ## 🛠️ Tecnologías y Herramientas
 <div align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=java,python,flask,js,ts,nodejs,express,react,vite,tailwind,prisma,html,css,postgres,sqlite,docker,git,github,vscode,netbeans,figma&theme=dark" alt="Tecnologías" />
+    <img src="https://skillicons.dev/icons?i=java,python,fastapi,flask,js,ts,nodejs,express,react,vite,tailwind,prisma,flutter,dart,solidity,hardhat,html,css,postgres,sqlite,docker,git,github,vscode,netbeans,figma&theme=dark" alt="Tecnologías" />
   </a>
 </div>
 
@@ -72,7 +71,6 @@
 <div align="center">
   <img src="https://img.shields.io/badge/KivyMD-1F1F1F?style=for-the-badge&logo=kivy&logoColor=white" alt="KivyMD" />
   <img src="https://img.shields.io/badge/Java_Swing-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java Swing" />
-  <a href="LINK_SPLINE"><img src="https://img.shields.io/badge/Spline_3D-000000?style=for-the-badge&logo=spline&logoColor=white" alt="Spline 3D" /></a>
 </div>
 
 ---
