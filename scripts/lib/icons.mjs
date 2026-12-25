@@ -18,6 +18,9 @@ export const LOGOS = {
 
 // Iconos de línea propios, en la misma cuadrícula.
 export const GLYPHS = {
+  activity: "M2 12h5l3-8 4 16 3-8h5",
+  calendar: "M4 5h16v16H4zM4 10h16M8 2v5M16 2v5",
+  merge: "M6 9v12M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 9a9 9 0 0 0 9 9",
   test: "M20 6 9 17l-5-5",
   api: "M8 6l-6 6 6 6M16 6l6 6-6 6",
   spec: "M6 3h8l4 4v14H6zM9 12h6M9 16h6",
