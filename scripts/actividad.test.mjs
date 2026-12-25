@@ -51,10 +51,12 @@ test("muestra los datos sin cambiarlos", async () => {
     for (const value of ["1.234", "56", "300 · 75 %", "90 · 23 %", "0 · 0 %", "10 · 3 %", "Actualizado el 24 dic 2026"]) {
       assert.ok(svg.includes(`>${value}<`), value);
     }
-    assert.match(svg, /% sobre 400 contribuciones públicas/);
+    assert.match(svg, /% sobre 400 públicas de estos 4 tipos/);
     assert.match(svg, /834 privadas/);
   }
-  assert.match(render(activity, "en", THEMES.light), />1,234</);
+  const english = render(activity, "en", THEMES.light);
+  assert.match(english, />1,234</);
+  assert.match(english, />300 · 75%</);
 });
 
 test("distingue un dato que falta de un cero", async () => {

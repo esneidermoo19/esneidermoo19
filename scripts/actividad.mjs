@@ -30,7 +30,8 @@ const COPY = {
     trendNote: (month) => `${month}: mes en curso`,
     breakdown: "Actividad por tipo",
     kinds: { commits: "Commits", pullRequests: "Pull requests", reviews: "Revisiones", issues: "Issues" },
-    base: (count) => `% sobre ${count} contribuciones públicas.`,
+    percent: (share) => `${share} %`,
+    base: (count) => `% sobre ${count} públicas de estos 4 tipos.`,
     privateNote: (count) => `${count} privadas, sin tipo en GitHub.`,
     publicNote: "Solo incluye actividad pública.",
     empty: "Sin actividad pública en el periodo.",
@@ -50,7 +51,8 @@ const COPY = {
     trendNote: (month) => `${month}: month in progress`,
     breakdown: "Activity by type",
     kinds: { commits: "Commits", pullRequests: "Pull requests", reviews: "Code reviews", issues: "Issues" },
-    base: (count) => `% of ${count} public contributions.`,
+    percent: (share) => `${share}%`,
+    base: (count) => `% of ${count} public ones of these 4 types.`,
     privateNote: (count) => `${count} private, type not given by GitHub.`,
     publicNote: "Public activity only.",
     empty: "No public activity in this period.",
@@ -153,7 +155,7 @@ export function shares(kinds) {
   const percent = (value) => {
     if (!base) return null;
     const share = (value / base) * 100;
-    return share > 0 && share < 1 ? "<1 %" : `${Math.round(share)} %`;
+    return share > 0 && share < 1 ? "<1" : String(Math.round(share));
   };
   return { base, items: Object.entries(kinds).map(([kind, value]) => ({ kind, value, percent: percent(value) })) };
 }
@@ -240,7 +242,7 @@ function breakdown(activity, copy, theme, width, height) {
       const share = base ? value / base : 0;
       return [
         text(20, y, copy.kinds[kind], { size: 13, fill: theme.text }),
-        text(width - 20, y, [thousands(value, copy), percent].filter(Boolean).join(" · "), { size: 13, fill: theme.text, anchor: "end", tabular: true }),
+        text(width - 20, y, percent === null ? thousands(value, copy) : `${thousands(value, copy)} · ${copy.percent(percent)}`, { size: 13, fill: theme.text, anchor: "end", tabular: true }),
         rect(20, y + 8, track, 8, { fill: theme.elevated, radius: 4 }),
         value ? rect(20, y + 8, +Math.max(share * track, 4).toFixed(1), 8, { fill: theme[KIND_COLORS[kind]], radius: Math.min(4, Math.max(share * track, 4) / 2) }) : "",
       ];

@@ -59,14 +59,14 @@ I'm Edwin Moreno, a Software Analysis and Development student at SENA, Colombia'
 
 I write down what the system must do before coding it (SDD) and describe its behavior in Gherkin (BDD). I build in modules, and tests and security scans run on their own before each release (CI/CD).
 
-## Activity
+## Development insights
 
 <p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/actividad/actividad-movil-en-dark.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="img/actividad/actividad-movil-en-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="img/actividad/actividad-en-dark.svg">
-  <img src="img/actividad/actividad-en-light.svg" alt="Contributions, active days, merged changes and calendar for the last year on GitHub" width="100%">
+  <img src="img/actividad/actividad-en-light.svg" alt="Dashboard with contributions, active days, merged changes, contributions per month and activity by type for the last year" width="100%">
 </picture>
 </p>
 

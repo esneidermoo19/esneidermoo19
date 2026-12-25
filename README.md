@@ -59,14 +59,14 @@ Soy Edwin Moreno, estudiante de Análisis y Desarrollo de Software en el SENA. T
 
 Escribo qué debe hacer el sistema antes de programarlo (SDD) y describo su comportamiento en Gherkin (BDD). Construyo por módulos, y las pruebas y los análisis de seguridad corren solos antes de publicar (CI/CD).
 
-## Actividad
+## Actividad de desarrollo
 
 <p>
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/actividad/actividad-movil-es-dark.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="img/actividad/actividad-movil-es-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="img/actividad/actividad-es-dark.svg">
-  <img src="img/actividad/actividad-es-light.svg" alt="Contribuciones, días activos, mejoras integradas y calendario del último año en GitHub" width="100%">
+  <img src="img/actividad/actividad-es-light.svg" alt="Panel con contribuciones, días activos, mejoras integradas, contribuciones por mes y actividad por tipo del último año" width="100%">
 </picture>
 </p>
 
