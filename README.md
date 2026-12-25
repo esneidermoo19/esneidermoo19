@@ -11,13 +11,13 @@
 
 <br/>
 
-<!-- 🐉 Tabla de Contribuciones Animada con el Dragón/Serpiente -->
+<!-- 🐉 Tabla de Contribuciones Animada con el Dragón (scripts/dragon.mjs) -->
 <div align="center">
   <h2>🐉 Tabla de Contribuciones</h2>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/esneidermoo19/esneidermoo19/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/esneidermoo19/esneidermoo19/output/github-contribution-grid-snake.svg">
-    <img alt="github snake animation" src="https://raw.githubusercontent.com/esneidermoo19/esneidermoo19/output/github-contribution-grid-snake.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/esneidermoo19/esneidermoo19/output/github-contribution-grid-dragon-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/esneidermoo19/esneidermoo19/output/github-contribution-grid-dragon.svg">
+    <img alt="Dragón animado quemando mi tabla de contribuciones" src="https://raw.githubusercontent.com/esneidermoo19/esneidermoo19/output/github-contribution-grid-dragon.svg">
   </picture>
 </div>
 
