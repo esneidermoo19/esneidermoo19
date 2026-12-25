@@ -17,25 +17,32 @@
 
 ## About me
 
-I'm Edwin Moreno, a Software Analysis and Development student at SENA, Colombia's national training institute. I work mostly on the backend: REST APIs, relational databases and the architecture behind them. I also build the web and mobile apps that use them, test them automatically and deploy them.
-
-I'm looking for a six-month internship (SENA apprenticeship contract) from April 26 to October 24, 2027.
+I'm Edwin Moreno, a Software Analysis and Development student at SENA, Colombia's national training institute. I work mostly on the backend, with REST APIs and relational databases, and I also build, test and deploy the web and mobile apps that use them. I'm looking for a six-month internship (SENA apprenticeship contract) from April 26 to October 24, 2027.
 
 ## Featured projects
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/fincaterra-en-dark.svg"><img src="img/proyectos/fincaterra-en-light.svg" alt="FincaTerra: farm management" width="418"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/comanda-en-dark.svg"><img src="img/proyectos/comanda-en-light.svg" alt="Comanda: restaurant orders" width="418"></picture>
-<a href="https://zuapi.ttr.lat"><picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/zuapi-en-dark.svg"><img src="img/proyectos/zuapi-en-light.svg" alt="Zuapi: file converter" width="418"></picture></a>
-<a href="https://github.com/esneidermoo19/Hotel_Fast"><picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/hotel-fast-en-dark.svg"><img src="img/proyectos/hotel-fast-en-light.svg" alt="Hotel_Fast: hotel management" width="418"></picture></a>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/proyectos/proyectos-movil-en-dark.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="img/proyectos/proyectos-movil-en-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="img/proyectos/proyectos-en-dark.svg">
+  <img src="img/proyectos/proyectos-en-light.svg" alt="FincaTerra: farm management; Comanda: restaurant orders; Zuapi: file converter; Hotel_Fast: hotel management" width="100%">
+</picture>
 </p>
+
+**Zuapi:** [demo](https://zuapi.ttr.lat) and [code](https://github.com/esneidermoo19/App-Zuapi) · **Hotel_Fast:** [code](https://github.com/esneidermoo19/Hotel_Fast) · **Smart Contracts:** [demo](https://contratos.ttr.lat) and [code](https://github.com/esneidermoo19/Contratos-Inteligentes)
+
+<details>
+<summary>More about each project</summary>
 
 - **FincaTerra** keeps a farm's records and accounts in one place: poultry, cattle and bijao crops. CI validates the OpenAPI contract and the migrations, and backups are encrypted. _Private code._
 - **Comanda** takes an order from the waiter's phone to the register, even when the connection drops: it is stored and sent later without duplicates. _Private code._
-- **Zuapi** converts audio, PDF, Word and image files in the browser, with no sign-up. Each conversion runs as a background job. [Live demo](https://zuapi.ttr.lat) · [Code](https://github.com/esneidermoo19/App-Zuapi)
-- **Hotel_Fast** handles a hotel's bookings, guests, payments and reports, with roles, auditing and token rotation. [Code](https://github.com/esneidermoo19/Hotel_Fast)
+- **Zuapi** converts audio, PDF, Word and image files in the browser, with no sign-up. Each conversion runs as a background job.
+- **Hotel_Fast** handles a hotel's bookings, guests, payments and reports, with roles, auditing and token rotation.
+- **TendiVentas** is a point of sale for shops, with inventory, cash register and reports. _Private code._
+- **Smart Contracts** is an academic Solidity project on a test network, with no real money.
 
-I also built **TendiVentas**, a point of sale for shops (private code), and **Smart Contracts**, an academic Solidity project on a test network. [Live demo](https://contratos.ttr.lat) · [Code](https://github.com/esneidermoo19/Contratos-Inteligentes)
+</details>
 
 ## Technologies
 
@@ -50,10 +57,7 @@ I also built **TendiVentas**, a point of sale for shops (private code), and **Sm
 
 ## How I work
 
-1. **Specify first (SDD).** I write down what the system must do before coding it.
-2. **Describe behavior (BDD).** Cases are written in Gherkin, readable by people who don't code.
-3. **Build in modules.** Each part has one clear responsibility and can change without breaking the rest.
-4. **Automate the checks (CI/CD).** Tests and security scans run in GitHub Actions before release.
+I write down what the system must do before coding it (SDD) and describe its behavior in Gherkin (BDD). I build in modules, and tests and security scans run on their own before each release (CI/CD).
 
 ## Activity
 

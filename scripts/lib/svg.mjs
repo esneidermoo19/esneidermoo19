@@ -23,17 +23,3 @@ export const document = (width, height, label, body) =>
 // Superficie con borde de 1 px, alineado a la cuadrícula de píxeles.
 export const panel = (width, height, theme, radius = 8) =>
   rect(0.5, 0.5, width - 1, height - 1, { fill: theme.surface, stroke: theme.border, radius });
-
-const MONO_RATIO = 0.62; // ancho de un carácter monoespaciado respecto a su tamaño
-export const monoWidth = (value, size) => value.length * size * MONO_RATIO;
-
-export function chips(x, y, labels, theme, { size = 12, height = 24 } = {}) {
-  let cursor = x;
-  return labels.map((label) => {
-    const width = Math.round(monoWidth(label, size) + 16);
-    const chip = rect(cursor + 0.5, y + 0.5, width, height, { fill: theme.elevated, stroke: theme.border })
-      + text(cursor + 0.5 + width / 2, y + height / 2 + 4.5, label, { size, fill: theme.text, anchor: "middle", font: "mono" });
-    cursor += width + 8;
-    return chip;
-  }).join("");
-}

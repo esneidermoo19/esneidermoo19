@@ -150,19 +150,18 @@ export function render(activity, lang, theme) {
   const kind = activity.includesPrivate ? "all" : "public";
   const { values, updated } = summarize(activity, copy);
   const labels = [copy.contributions[kind], copy.active, copy.merged];
-  const grid = { x: 70, y: 146, pitch: 15.1, size: 12, radius: 2.5, monthGap: 34, labelSize: 13 };
-  return document(900, 300, describe(values, copy, kind), [
-    panel(900, 300, theme),
-    ...[28, 340, 652].flatMap((x, index) => [
-      text(x, 54, values[index], { size: 32, fill: theme.text, weight: 600, font: "heading", tabular: true }),
-      text(x, 78, labels[index], { size: 15, fill: theme.muted }),
+  const grid = { x: 232, y: 46, pitch: 12.1, size: 9.8, radius: 2, monthGap: 34, labelSize: 12 };
+  return document(900, 188, describe(values, copy, kind), [
+    panel(900, 188, theme),
+    ...[48, 100, 152].flatMap((y, index) => [
+      text(28, y, values[index], { size: 24, fill: theme.text, weight: 600, font: "heading", tabular: true }),
+      text(28, y + 18, labels[index], { size: 12, fill: theme.muted }),
     ]),
-    line("M28 101.5H872", theme.border),
     calendar(activity.weeks, copy, theme, grid),
     ...copy.weekdays.map(([weekday, name]) =>
-      text(60, +(grid.y + weekday * grid.pitch + 10.5).toFixed(2), name, { size: 13, fill: theme.muted, anchor: "end" })),
-    text(28, 277, activity.includesPrivate ? `${updated} · ${copy.legend}` : updated, { size: 13, fill: theme.muted }),
-    scale(872, 277, copy, theme, 13),
+      text(224, +(grid.y + weekday * grid.pitch + 9).toFixed(2), name, { size: 12, fill: theme.muted, anchor: "end" })),
+    text(grid.x, 164, activity.includesPrivate ? `${updated} · ${copy.legend}` : updated, { size: 12, fill: theme.muted }),
+    scale(872, 164, copy, theme, 12),
   ].join(""));
 }
 

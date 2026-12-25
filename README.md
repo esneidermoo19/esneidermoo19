@@ -17,25 +17,32 @@
 
 ## Sobre mí
 
-Soy Edwin Moreno, estudiante de Análisis y Desarrollo de Software en el SENA. Trabajo sobre todo en el backend: diseño APIs REST, bases de datos relacionales y la arquitectura que las sostiene. También construyo las aplicaciones web y móviles que las usan, las pruebo de forma automática y las despliego.
-
-Busco etapa productiva con contrato de aprendizaje, del 26 de abril al 24 de octubre de 2027.
+Soy Edwin Moreno, estudiante de Análisis y Desarrollo de Software en el SENA. Trabajo sobre todo en el backend, con APIs REST y bases de datos relacionales, y también construyo, pruebo y despliego las aplicaciones web y móviles que las usan. Busco etapa productiva con contrato de aprendizaje, del 26 de abril al 24 de octubre de 2027.
 
 ## Proyectos destacados
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/fincaterra-es-dark.svg"><img src="img/proyectos/fincaterra-es-light.svg" alt="FincaTerra: gestión agropecuaria" width="418"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/comanda-es-dark.svg"><img src="img/proyectos/comanda-es-light.svg" alt="Comanda: pedidos de restaurante" width="418"></picture>
-<a href="https://zuapi.ttr.lat"><picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/zuapi-es-dark.svg"><img src="img/proyectos/zuapi-es-light.svg" alt="Zuapi: conversor de archivos" width="418"></picture></a>
-<a href="https://github.com/esneidermoo19/Hotel_Fast"><picture><source media="(prefers-color-scheme: dark)" srcset="img/proyectos/hotel-fast-es-dark.svg"><img src="img/proyectos/hotel-fast-es-light.svg" alt="Hotel_Fast: administración hotelera" width="418"></picture></a>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/proyectos/proyectos-movil-es-dark.svg">
+  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="img/proyectos/proyectos-movil-es-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="img/proyectos/proyectos-es-dark.svg">
+  <img src="img/proyectos/proyectos-es-light.svg" alt="FincaTerra: gestión agropecuaria; Comanda: pedidos de restaurante; Zuapi: conversor de archivos; Hotel_Fast: administración hotelera" width="100%">
+</picture>
 </p>
+
+**Zuapi:** [demo](https://zuapi.ttr.lat) y [código](https://github.com/esneidermoo19/App-Zuapi) · **Hotel_Fast:** [código](https://github.com/esneidermoo19/Hotel_Fast) · **Contratos Inteligentes:** [demo](https://contratos.ttr.lat) y [código](https://github.com/esneidermoo19/Contratos-Inteligentes)
+
+<details>
+<summary>Más sobre cada proyecto</summary>
 
 - **FincaTerra** reúne en un solo lugar los registros y las cuentas de una finca: aves, ganado y cultivo de bijao. El CI valida el contrato OpenAPI y las migraciones, y los respaldos van cifrados. _Código privado._
 - **Comanda** lleva el pedido del celular del mesero a la caja, incluso si se cae la conexión: queda guardado y se envía después sin duplicarse. _Código privado._
-- **Zuapi** convierte audio, PDF, Word e imágenes desde el navegador, sin registro. Cada conversión corre como tarea en segundo plano. [Ver demo](https://zuapi.ttr.lat) · [Código](https://github.com/esneidermoo19/App-Zuapi)
-- **Hotel_Fast** maneja reservas, huéspedes, pagos y reportes de un hotel, con roles, auditoría y rotación de tokens. [Código](https://github.com/esneidermoo19/Hotel_Fast)
+- **Zuapi** convierte audio, PDF, Word e imágenes desde el navegador, sin registro. Cada conversión corre como tarea en segundo plano.
+- **Hotel_Fast** maneja reservas, huéspedes, pagos y reportes de un hotel, con roles, auditoría y rotación de tokens.
+- **TendiVentas** es un punto de venta para tiendas, con inventario, caja y reportes. _Código privado._
+- **Contratos Inteligentes** es un proyecto académico en Solidity sobre una red de prueba, sin dinero real.
 
-También hice **TendiVentas**, un punto de venta para tiendas (código privado), y **Contratos Inteligentes**, un proyecto académico en Solidity sobre una red de prueba. [Ver demo](https://contratos.ttr.lat) · [Código](https://github.com/esneidermoo19/Contratos-Inteligentes)
+</details>
 
 ## Tecnologías
 
@@ -50,10 +57,7 @@ También hice **TendiVentas**, un punto de venta para tiendas (código privado),
 
 ## Cómo trabajo
 
-1. **Especifico primero (SDD).** Escribo qué debe hacer el sistema antes de programarlo.
-2. **Describo el comportamiento (BDD).** Los casos quedan en Gherkin, legibles para quien no programa.
-3. **Construyo por módulos.** Cada parte tiene una responsabilidad clara y se puede cambiar sin romper el resto.
-4. **Automatizo la revisión (CI/CD).** Las pruebas y los análisis de seguridad corren en GitHub Actions antes de publicar.
+Escribo qué debe hacer el sistema antes de programarlo (SDD) y describo su comportamiento en Gherkin (BDD). Construyo por módulos, y las pruebas y los análisis de seguridad corren solos antes de publicar (CI/CD).
 
 ## Actividad
 
