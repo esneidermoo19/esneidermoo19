@@ -8,7 +8,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { LANGS, THEMES } from "./lib/tokens.mjs";
-import { document, line, panel, rect, text } from "./lib/svg.mjs";
+import { document, panel, rect, text } from "./lib/svg.mjs";
 import { glyph } from "./lib/icons.mjs";
 
 const ATTEMPTS = 4;
@@ -26,8 +26,10 @@ const COPY = {
       active: ["días activos", "de los últimos 30"],
       merged: ["mejoras", "integradas"],
     },
-    trend: "Contribuciones por mes",
-    trendNote: (month) => `${month}: mes en curso`,
+    byMonth: "Contribuciones por mes",
+    ongoing: (month) => `${month}: mes en curso`,
+    less: "Menos",
+    more: "Más",
     breakdown: "Actividad por tipo",
     kinds: { commits: "Commits", pullRequests: "Pull requests", reviews: "Revisiones", issues: "Issues" },
     percent: (share) => `${share} %`,
@@ -47,8 +49,10 @@ const COPY = {
       active: ["active days", "in the last 30"],
       merged: ["merged", "changes"],
     },
-    trend: "Contributions per month",
-    trendNote: (month) => `${month}: month in progress`,
+    byMonth: "Contributions per month",
+    ongoing: (month) => `${month}: month in progress`,
+    less: "Less",
+    more: "More",
     breakdown: "Activity by type",
     kinds: { commits: "Commits", pullRequests: "Pull requests", reviews: "Code reviews", issues: "Issues" },
     percent: (share) => `${share}%`,
@@ -160,13 +164,8 @@ export function shares(kinds) {
   return { base, items: Object.entries(kinds).map(([kind, value]) => ({ kind, value, percent: percent(value) })) };
 }
 
-// Escala desde cero con saltos redondos (1, 2, 2,5 o 5 por potencias de 10).
-export function axis(max, steps = 4) {
-  const rough = Math.max(max, steps) / steps;
-  const power = 10 ** Math.floor(Math.log10(rough));
-  const step = [1, 2, 2.5, 5, 10].map((factor) => factor * power).find((value) => value >= rough && Number.isInteger(value));
-  return Array.from({ length: Math.ceil(Math.max(max, 1) / step) + 1 }, (_, index) => index * step);
-}
+// Nivel de 0 a 4 de un mes. La raíz cuadrada separa los meses bajos cuando uno sobresale mucho.
+export const level = (value, max) => (value === 0 ? 0 : Math.max(1, Math.ceil(Math.sqrt(value / max) * 4)));
 
 const place = (x, y, content) => `<g transform="translate(${x} ${y})">${content}</g>`;
 
@@ -196,35 +195,35 @@ function kpiNarrow({ icon, color, value, label }, theme, width) {
     + label.map((part, row) => text(14, 82 + row * 17, part, { size: 13, fill: theme.muted })).join("");
 }
 
-// Línea mensual con segmentos rectos: cada punto es el total real de su mes.
-function trend(activity, copy, theme, width, height) {
-  const { months } = activity;
-  const ticks = axis(Math.max(...months.map(({ value }) => value)));
-  const top = 66;
-  const bottom = height - 40;
-  const left = 58;
-  const right = width - 28;
-  const x = (index) => +(left + (index * (right - left)) / (months.length - 1)).toFixed(1);
-  const y = (value) => +(bottom - (value / ticks.at(-1)) * (bottom - top)).toFixed(1);
-  const points = months.map(({ value }, index) => `${x(index)} ${y(value)}`);
-  const last = months.length - 1;
-  const peak = months.reduce((best, { value }, index) => (value > months[best].value ? index : best), 0);
-  const stroke = `fill="none" stroke="${theme.accent}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"`;
-  const labelled = [...new Set([peak, last])];
-  return [
-    panel(width, height, theme),
-    text(20, 32, copy.trend, { size: 15, fill: theme.text, weight: 600, font: "heading" }),
-    text(width - 20, 32, copy.trendNote(monthName(months[last].month, copy)), { size: 12, fill: theme.muted, anchor: "end" }),
-    ...ticks.map((tick) => line(`M${left} ${Math.round(y(tick)) + 0.5}H${right}`, theme.border)
-      + text(left - 10, y(tick) + 4, thousands(tick, copy), { size: 12, fill: theme.muted, anchor: "end", tabular: true })),
-    `<path d="M${x(0)} ${bottom}L${points.join("L")}L${x(last)} ${bottom}z" fill="${theme.accent}" fill-opacity=".12"/>`,
-    `<path d="M${points.slice(0, last).join("L")}" ${stroke}/>`,
-    // El último tramo va punteado porque el mes no ha terminado.
-    `<path d="M${points.slice(last - 1).join("L")}" ${stroke} stroke-dasharray="4 5"/>`,
-    ...months.map((_, index) => `<circle cx="${x(index)}" cy="${y(months[index].value)}" r="3.5" fill="${index === last ? theme.surface : theme.accent}" stroke="${index === last ? theme.accent : theme.surface}" stroke-width="2"/>`),
-    ...labelled.map((index) => text(x(index), y(months[index].value) - 11, thousands(months[index].value, copy), { size: 13, fill: theme.text, weight: 600, anchor: "middle", tabular: true })),
-    ...months.map(({ month }, index) => text(x(index), height - 17, monthName(month, copy), { size: 12, fill: theme.muted, anchor: "middle" })),
-  ].join("");
+// Leyenda como la de GitHub: de menos a más actividad.
+function legend(right, y, copy, theme) {
+  const start = right - copy.more.length * 7 - 8 - theme.levels.length * 15;
+  return text(start - 5, y, copy.less, { size: 12, fill: theme.muted, anchor: "end" })
+    + theme.levels.map(([fill], index) => rect(start + index * 15, y - 10, 12, 12, { fill, radius: 2.5 })).join("")
+    + text(start + theme.levels.length * 15 + 2, y, copy.more, { size: 12, fill: theme.muted });
+}
+
+// Un cuadro por mes con su total real. El mes en curso lleva borde punteado.
+function monthTiles({ months }, copy, theme, { width, height, columns }) {
+  const gap = 8;
+  const top = 48;
+  const rows = Math.ceil(months.length / columns);
+  const tileWidth = (width - 40 - gap * (columns - 1)) / columns;
+  const tileHeight = (height - top - 20 - gap * (rows - 1)) / rows;
+  const max = Math.max(...months.map(({ value }) => value));
+  const tiles = months.map(({ month, value }, index) => {
+    const x = +(20 + (index % columns) * (tileWidth + gap)).toFixed(1);
+    const y = +(top + Math.floor(index / columns) * (tileHeight + gap)).toFixed(1);
+    const [fill, ink] = theme.levels[level(value, max)];
+    const ongoing = index === months.length - 1;
+    return `<rect x="${x}" y="${y}" width="${+tileWidth.toFixed(1)}" height="${+tileHeight.toFixed(1)}" rx="6" fill="${fill}"${ongoing ? ` stroke="${theme.text}" stroke-dasharray="4 3"` : ""}/>`
+      + text(x + 12, y + 20, monthName(month, copy), { size: 12, fill: ink })
+      + text(x + 12, +(y + tileHeight - 11).toFixed(1), thousands(value, copy), { size: tileHeight > 60 ? 24 : 18, fill: ink, weight: 600, font: "heading", tabular: true });
+  });
+  return panel(width, height, theme)
+    + text(20, 32, copy.byMonth, { size: 15, fill: theme.text, weight: 600, font: "heading" })
+    + legend(width - 20, 32, copy, theme)
+    + tiles.join("");
 }
 
 function breakdown(activity, copy, theme, width, height) {
@@ -255,17 +254,21 @@ function describe(activity, copy) {
   const parts = kpis(activity, copy).map(({ value, label }) => `${value} ${label.join(" ")}`);
   const months = activity.months.map(({ month, value }) => `${monthName(month, copy)} ${value}`).join(", ");
   const kinds = shares(activity.kinds).items.map(({ kind, value }) => `${copy.kinds[kind]} ${thousands(value, copy)}`).join(", ");
-  return `${copy.title}: ${parts.join(", ")}. ${copy.trend}: ${months}. ${copy.breakdown}: ${kinds}.`;
+  return `${copy.title}: ${parts.join(", ")}. ${copy.byMonth}: ${months}. ${copy.breakdown}: ${kinds}.`;
 }
 
 const updatedLabel = (activity, copy) => `${copy.updated} ${formatDate(activity.updated, copy)}`;
+
+// Explica el borde punteado del último cuadro.
+const ongoingLabel = (activity, copy) => copy.ongoing(monthName(activity.months.at(-1).month, copy));
 
 export function render(activity, lang, theme) {
   const copy = COPY[lang];
   return document(900, 370, describe(activity, copy), [
     ...kpis(activity, copy).map((kpi, index) => place(index * 304, 0, kpiWide(kpi, theme, 292))),
-    place(0, 96, trend(activity, copy, theme, 596, 248)),
+    place(0, 96, monthTiles(activity, copy, theme, { width: 596, height: 248, columns: 6 })),
     place(608, 96, breakdown(activity, copy, theme, 292, 248)),
+    text(0, 364, ongoingLabel(activity, copy), { size: 12, fill: theme.muted }),
     text(900, 364, updatedLabel(activity, copy), { size: 12, fill: theme.muted, anchor: "end" }),
   ].join(""));
 }
@@ -274,8 +277,9 @@ export function renderMobile(activity, lang, theme) {
   const copy = COPY[lang];
   return document(400, 654, describe(activity, copy), [
     ...kpis(activity, copy).map((kpi, index) => place(index * 136, 0, kpiNarrow(kpi, theme, 128))),
-    place(0, 126, trend(activity, copy, theme, 400, 238)),
+    place(0, 126, monthTiles(activity, copy, theme, { width: 400, height: 238, columns: 4 })),
     place(0, 374, breakdown(activity, copy, theme, 400, 248)),
+    text(0, 644, ongoingLabel(activity, copy), { size: 13, fill: theme.muted }),
     text(400, 644, updatedLabel(activity, copy), { size: 13, fill: theme.muted, anchor: "end" }),
   ].join(""));
 }

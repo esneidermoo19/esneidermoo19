@@ -5,7 +5,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/portada/portada-movil-es-dark.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="img/portada/portada-movil-es-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="img/portada/portada-es-dark.svg">
-  <img src="img/portada/portada-es-light.svg" alt="Edwin Moreno, desarrollador de software. Backend y full stack. Estudiante de Análisis y Desarrollo de Software en el SENA, Colombia. Disponible para etapa productiva desde abril de 2027." width="100%">
+  <img src="img/portada/portada-es-light.svg" alt="Edwin Moreno, desarrollador de software. Backend y full stack. Estudiante de Análisis y Desarrollo de Software en el SENA, Colombia." width="100%">
 </picture>
 </p>
 
@@ -17,7 +17,7 @@
 
 ## Sobre mí
 
-Soy Edwin Moreno, estudiante de Análisis y Desarrollo de Software en el SENA. Trabajo sobre todo en el backend, con APIs REST y bases de datos relacionales, y también construyo, pruebo y despliego las aplicaciones web y móviles que las usan. Busco etapa productiva con contrato de aprendizaje, del 26 de abril al 24 de octubre de 2027.
+Soy Edwin Moreno, estudiante de Análisis y Desarrollo de Software en el SENA. Trabajo sobre todo en el backend, con APIs REST y bases de datos relacionales, y también construyo, pruebo y despliego las aplicaciones web y móviles que las usan.
 
 ## Proyectos destacados
 

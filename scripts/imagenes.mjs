@@ -12,7 +12,6 @@ const HERO = {
     intro: ["Desarrollo soluciones de software para problemas reales,", "desde la arquitectura hasta el despliegue."],
     introMobile: ["Desarrollo soluciones de software para", "problemas reales, desde la arquitectura", "hasta el despliegue."],
     facts: [["Enfoque", "Backend y full stack"], ["SENA", "Análisis y Desarrollo de Software"], ["Ubicación", "Colombia"]],
-    available: "Disponible para etapa productiva · abril de 2027",
     label: "Edwin Moreno, desarrollador de software",
   },
   en: {
@@ -20,7 +19,6 @@ const HERO = {
     intro: ["I build software for real problems,", "from architecture to deployment."],
     introMobile: ["I build software for real problems,", "from architecture to deployment."],
     facts: [["Focus", "Backend and full-stack"], ["SENA", "Software Analysis and Development"], ["Location", "Colombia"]],
-    available: "Available for an internship · April 2027",
     label: "Edwin Moreno, software developer",
   },
 };
@@ -77,33 +75,27 @@ function avatar(x, y, size, theme) {
     + `<path fill="#7DDB7A" d="${cells.join("")}"/></g>`;
 }
 
-function availability(x, y, label, theme, size = 13) {
-  return `<circle cx="${x + 5}" cy="${y - 4.5}" r="4.500" fill="${theme.success}"/>`
-    + text(x + 18, y, label, { size, fill: theme.success, weight: 500 });
-}
-
 function hero(lang, theme) {
   const copy = HERO[lang];
   const body = [
-    panel(900, 184, theme),
-    avatar(28, 38, 108, theme),
+    panel(900, 164, theme),
+    avatar(28, 28, 108, theme),
     text(164, 58, "Edwin Moreno", { size: 30, fill: theme.text, weight: 700, font: "heading" }),
     text(164, 82, copy.role, { size: 16, fill: theme.accent, weight: 500 }),
-    ...copy.intro.map((value, index) => text(164, 109 + index * 21, value, { size: 15, fill: theme.text })),
-    availability(164, 160, copy.available, theme, 14),
-    line("M602.5 28V156", theme.border),
+    ...copy.intro.map((value, index) => text(164, 114 + index * 22, value, { size: 15, fill: theme.text })),
+    line("M602.5 28V136", theme.border),
     ...copy.facts.flatMap(([name, value], index) => [
-      text(630, 44 + index * 47, name, { size: 12, fill: theme.muted, font: "mono" }),
-      text(630, 63 + index * 47, value, { size: 14, fill: theme.text }),
+      text(630, 38 + index * 43, name, { size: 12, fill: theme.muted, font: "mono" }),
+      text(630, 57 + index * 43, value, { size: 14, fill: theme.text }),
     ]),
   ];
-  return document(900, 184, copy.label, body.join(""));
+  return document(900, 164, copy.label, body.join(""));
 }
 
 function heroMobile(lang, theme) {
   const copy = HERO[lang];
   const introEnd = 136 + (copy.introMobile.length - 1) * 23;
-  const height = introEnd + 162;
+  const height = introEnd + 112;
   const body = [
     panel(400, height, theme),
     avatar(20, 22, 62, theme),
@@ -115,8 +107,6 @@ function heroMobile(lang, theme) {
       text(20, introEnd + 36 + index * 26, name, { size: 13, fill: theme.muted, font: "mono" }),
       text(110, introEnd + 36 + index * 26, value, { size: 15, fill: theme.text }),
     ]),
-    line(`M20 ${introEnd + 106.5}H380`, theme.border),
-    availability(20, introEnd + 136, copy.available, theme, 14),
   ];
   return document(400, height, copy.label, body.join(""));
 }
