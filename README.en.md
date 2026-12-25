@@ -5,7 +5,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="img/portada/portada-movil-en-dark.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="img/portada/portada-movil-en-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="img/portada/portada-en-dark.svg">
-  <img src="img/portada/portada-en-light.svg" alt="Edwin Moreno, software developer. Backend and full-stack. Software Analysis and Development student at SENA, Colombia. Available for an internship from April 2027." width="100%">
+  <img src="img/portada/portada-en-light.svg" alt="Edwin Moreno, software developer. Backend and full-stack. Software Analysis and Development student at SENA, Colombia." width="100%">
 </picture>
 </p>
 
@@ -17,7 +17,7 @@
 
 ## About me
 
-I'm Edwin Moreno, a Software Analysis and Development student at SENA, Colombia's national training institute. I work mostly on the backend, with REST APIs and relational databases, and I also build, test and deploy the web and mobile apps that use them. I'm looking for a six-month internship (SENA apprenticeship contract) from April 26 to October 24, 2027.
+I'm Edwin Moreno, a Software Analysis and Development student at SENA, Colombia's national training institute. I work mostly on the backend, with REST APIs and relational databases, and I also build, test and deploy the web and mobile apps that use them.
 
 ## Featured projects
 
