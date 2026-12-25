@@ -26,8 +26,10 @@ const COPY = {
       active: ["días activos", "de los últimos 30"],
       merged: ["mejoras", "integradas"],
     },
-    byMonth: "Contribuciones por mes",
-    ongoing: (month) => `${month}: mes en curso`,
+    locale: "es",
+    byMonth: "Contribuciones mensuales",
+    ongoing: "Mes en curso",
+    peak: "Máximo",
     less: "Menos",
     more: "Más",
     breakdown: "Actividad por tipo",
@@ -49,8 +51,10 @@ const COPY = {
       active: ["active days", "in the last 30"],
       merged: ["merged", "changes"],
     },
-    byMonth: "Contributions per month",
-    ongoing: (month) => `${month}: month in progress`,
+    locale: "en",
+    byMonth: "Monthly contributions",
+    ongoing: "Month in progress",
+    peak: "Peak",
     less: "Less",
     more: "More",
     breakdown: "Activity by type",
@@ -164,8 +168,12 @@ export function shares(kinds) {
   return { base, items: Object.entries(kinds).map(([kind, value]) => ({ kind, value, percent: percent(value) })) };
 }
 
-// Nivel de 0 a 4 de un mes. La raíz cuadrada separa los meses bajos cuando uno sobresale mucho.
-export const level = (value, max) => (value === 0 ? 0 : Math.max(1, Math.ceil(Math.sqrt(value / max) * 4)));
+// Nivel de 0 a 4 de un mes: 0 sin actividad, 4 el mes más activo. En los demás, la raíz
+// cuadrada separa los meses bajos cuando uno sobresale mucho.
+export function level(value, max) {
+  if (value === 0) return 0;
+  return value === max ? 4 : Math.ceil(Math.sqrt(value / max) * 3);
+}
 
 const place = (x, y, content) => `<g transform="translate(${x} ${y})">${content}</g>`;
 
@@ -197,38 +205,60 @@ function kpiNarrow({ icon, color, value, label }, theme, width) {
 
 // Leyenda como la de GitHub: de menos a más actividad.
 function legend(right, y, copy, theme) {
-  const start = right - copy.more.length * 7 - 8 - theme.levels.length * 15;
-  return text(start - 5, y, copy.less, { size: 12, fill: theme.muted, anchor: "end" })
-    + theme.levels.map(([fill], index) => rect(start + index * 15, y - 10, 12, 12, { fill, radius: 2.5 })).join("")
-    + text(start + theme.levels.length * 15 + 2, y, copy.more, { size: 12, fill: theme.muted });
+  const start = right - copy.more.length * 7 - 10 - theme.levels.length * 16;
+  return text(start - 4, y, copy.less, { size: 12, fill: theme.muted, anchor: "end" })
+    + theme.levels.map(([fill], index) => `<circle cx="${start + 8 + index * 16}" cy="${y - 4}" r="5.5" fill="${fill}" stroke="${theme.border}"/>`).join("")
+    + text(right, y, copy.more, { size: 12, fill: theme.muted, anchor: "end" });
 }
 
-// Un cuadro por mes con su total real. El mes en curso lleva borde punteado.
-function monthTiles({ months }, copy, theme, { width, height, columns }) {
+const capitalize = (word) => word[0].toUpperCase() + word.slice(1);
+
+function longMonth(month, copy) {
+  const name = new Intl.DateTimeFormat(copy.locale, { month: "long", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
+  return capitalize(name);
+}
+
+// Un cuadro por mes con su total real. La barra lo compara con el mes más activo.
+function monthTile({ month, value }, copy, theme, { max, ongoing, width, height }) {
+  const [fill, ink, bar] = theme.levels[level(value, max)];
+  const track = width - 24;
+  const length = value ? Math.max((value / max) * track, 4) : 0;
+  const barY = height - 13;
+  return rect(0.5, 0.5, +(width - 1).toFixed(1), height - 1, { fill, stroke: ongoing ? theme.accent : theme.border, radius: 8 })
+    + text(12, 20, capitalize(monthName(month, copy)), { size: 12, fill: ink })
+    + (value && value === max ? text(+(width - 12).toFixed(1), 20, copy.peak, { size: 12, fill: ink, anchor: "end" }) : "")
+    + text(12, height - 22, thousands(value, copy), { size: 19, fill: ink, weight: 600, font: "heading", tabular: true })
+    + `<rect x="12" y="${barY}" width="${+track.toFixed(1)}" height="4" rx="2" fill="${ink}" fill-opacity=".15"/>`
+    + (value ? rect(12, barY, +length.toFixed(1), 4, { fill: bar, radius: 2 }) : "");
+}
+
+function monthsPanel({ months }, copy, theme, { width, height, columns }) {
   const gap = 8;
   const top = 48;
+  const footer = 44;
   const rows = Math.ceil(months.length / columns);
-  const tileWidth = (width - 40 - gap * (columns - 1)) / columns;
-  const tileHeight = (height - top - 20 - gap * (rows - 1)) / rows;
-  const max = Math.max(...months.map(({ value }) => value));
-  const tiles = months.map(({ month, value }, index) => {
-    const x = +(20 + (index % columns) * (tileWidth + gap)).toFixed(1);
-    const y = +(top + Math.floor(index / columns) * (tileHeight + gap)).toFixed(1);
-    const [fill, ink] = theme.levels[level(value, max)];
-    const ongoing = index === months.length - 1;
-    return `<rect x="${x}" y="${y}" width="${+tileWidth.toFixed(1)}" height="${+tileHeight.toFixed(1)}" rx="6" fill="${fill}"${ongoing ? ` stroke="${theme.text}" stroke-dasharray="4 3"` : ""}/>`
-      + text(x + 12, y + 20, monthName(month, copy), { size: 12, fill: ink })
-      + text(x + 12, +(y + tileHeight - 11).toFixed(1), thousands(value, copy), { size: tileHeight > 60 ? 24 : 18, fill: ink, weight: 600, font: "heading", tabular: true });
-  });
+  const size = {
+    max: Math.max(...months.map(({ value }) => value)),
+    width: (width - 40 - gap * (columns - 1)) / columns,
+    height: Math.floor((height - top - footer - gap * (rows - 1)) / rows),
+  };
+  const last = months.length - 1;
   return panel(width, height, theme)
     + text(20, 32, copy.byMonth, { size: 15, fill: theme.text, weight: 600, font: "heading" })
-    + legend(width - 20, 32, copy, theme)
-    + tiles.join("");
+    + glyph("bars", width - 38, 18, 18, theme.accent)
+    + months.map((entry, index) => place(
+      +(20 + (index % columns) * (size.width + gap)).toFixed(1),
+      top + Math.floor(index / columns) * (size.height + gap),
+      monthTile(entry, copy, theme, { ...size, ongoing: index === last }),
+    )).join("")
+    + text(20, height - 17, `${longMonth(months[last].month, copy)} · ${copy.ongoing}`, { size: 12, fill: theme.muted })
+    + legend(width - 20, height - 17, copy, theme);
 }
 
 function breakdown(activity, copy, theme, width, height) {
   const { base, items } = shares(activity.kinds);
   const track = width - 40;
+  const rowHeight = (height - 96) / items.length;
   const notes = [
     base === 0 ? copy.empty : base === null ? copy.unavailable : copy.base(thousands(base, copy)),
     activity.restricted > 0 ? copy.privateNote(thousands(activity.restricted, copy)) : copy.publicNote,
@@ -237,7 +267,7 @@ function breakdown(activity, copy, theme, width, height) {
     panel(width, height, theme),
     text(20, 32, copy.breakdown, { size: 15, fill: theme.text, weight: 600, font: "heading" }),
     ...items.flatMap(({ kind, value, percent }, index) => {
-      const y = 62 + index * 38;
+      const y = 64 + index * rowHeight;
       const share = base ? value / base : 0;
       return [
         text(20, y, copy.kinds[kind], { size: 13, fill: theme.text }),
@@ -259,28 +289,23 @@ function describe(activity, copy) {
 
 const updatedLabel = (activity, copy) => `${copy.updated} ${formatDate(activity.updated, copy)}`;
 
-// Explica el borde punteado del último cuadro.
-const ongoingLabel = (activity, copy) => copy.ongoing(monthName(activity.months.at(-1).month, copy));
-
 export function render(activity, lang, theme) {
   const copy = COPY[lang];
-  return document(900, 370, describe(activity, copy), [
+  return document(900, 434, describe(activity, copy), [
     ...kpis(activity, copy).map((kpi, index) => place(index * 304, 0, kpiWide(kpi, theme, 292))),
-    place(0, 96, monthTiles(activity, copy, theme, { width: 596, height: 248, columns: 6 })),
-    place(608, 96, breakdown(activity, copy, theme, 292, 248)),
-    text(0, 364, ongoingLabel(activity, copy), { size: 12, fill: theme.muted }),
-    text(900, 364, updatedLabel(activity, copy), { size: 12, fill: theme.muted, anchor: "end" }),
+    place(0, 96, monthsPanel(activity, copy, theme, { width: 596, height: 312, columns: 4 })),
+    place(608, 96, breakdown(activity, copy, theme, 292, 312)),
+    text(900, 428, updatedLabel(activity, copy), { size: 12, fill: theme.muted, anchor: "end" }),
   ].join(""));
 }
 
 export function renderMobile(activity, lang, theme) {
   const copy = COPY[lang];
-  return document(400, 654, describe(activity, copy), [
+  return document(400, 796, describe(activity, copy), [
     ...kpis(activity, copy).map((kpi, index) => place(index * 136, 0, kpiNarrow(kpi, theme, 128))),
-    place(0, 126, monthTiles(activity, copy, theme, { width: 400, height: 238, columns: 4 })),
-    place(0, 374, breakdown(activity, copy, theme, 400, 248)),
-    text(0, 644, ongoingLabel(activity, copy), { size: 13, fill: theme.muted }),
-    text(400, 644, updatedLabel(activity, copy), { size: 13, fill: theme.muted, anchor: "end" }),
+    place(0, 126, monthsPanel(activity, copy, theme, { width: 400, height: 380, columns: 3 })),
+    place(0, 516, breakdown(activity, copy, theme, 400, 248)),
+    text(400, 786, updatedLabel(activity, copy), { size: 13, fill: theme.muted, anchor: "end" }),
   ].join(""));
 }
 

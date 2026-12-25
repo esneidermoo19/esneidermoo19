@@ -76,13 +76,13 @@ test("dice que son públicas cuando GitHub no cuenta las privadas", async () => 
 test("muestra la leyenda en el idioma de cada versión", async () => {
   const activity = await load();
   for (const draw of [render, renderMobile]) {
-    assert.match(draw(activity, "es", THEMES.dark), />Menos<.*>Más</);
-    assert.match(draw(activity, "en", THEMES.dark), />Less<.*>More</);
+    assert.match(draw(activity, "es", THEMES.dark), /Diciembre · Mes en curso<.*>Menos<.*>Más</);
+    assert.match(draw(activity, "en", THEMES.dark), /December · Month in progress<.*>Less<.*>More</);
   }
 });
 
-test("deja el nivel 0 solo para los meses sin actividad", () => {
-  assert.deepEqual([0, 3, 32, 98, 300, 592].map((value) => level(value, 592)), [0, 1, 1, 2, 3, 4]);
+test("deja el nivel 0 para meses sin actividad y el 4 para el más activo", () => {
+  assert.deepEqual([0, 3, 32, 98, 477, 592].map((value) => level(value, 592)), [0, 1, 1, 2, 3, 4]);
   assert.equal(level(0, 0), 0);
 });
 
